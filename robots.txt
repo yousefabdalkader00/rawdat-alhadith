@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yousefabdalkader00.github.io/rawdat-alhadith/sitemap.xml
