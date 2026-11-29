@@ -285,6 +285,7 @@ details.src-sec[open]>summary::before{content:"▾ ";}
 .ios-hint{max-width:860px;margin:10px auto 0;padding:10px 14px;display:flex;align-items:center;gap:10px;font-family:var(--font-ui);font-size:13.5px;color:var(--ink-soft);background:var(--bg-soft);border:1px solid var(--line);border-radius:12px}
 .ios-hint span{flex:1;line-height:1.7}
 .ios-hint button{border:0;background:transparent;color:var(--ink-soft);font-size:18px;line-height:1;padding:2px 6px}
+@media (max-width:560px){.topbar-inner{gap:6px;padding:10px 12px}.app-title{font-size:20px;white-space:nowrap}.icon-btn{padding:6px 10px;font-size:12.5px;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -1344,7 +1345,7 @@ H4sIAGYyAmsC/9y9a3Ij15UtPBWEf3fXJ1myZXMq7W8KPQeQeBWKRCYxAYVEqwCiCIIgyKJQHdEd4VGQ
   var b=document.getElementById('notifBtn');
   if(!b||!('serviceWorker' in navigator)||!('Notification' in window)||!('PushManager' in window)||location.protocol!=='https:')return;
   b.classList.remove('hidden');
-  var OS=null,loading=null,ON='إيقاف التنبيه اليومي',OFF='التنبيه اليومي';
+  var OS=null,loading=null,ON='إيقاف التنبيه',OFF='التنبيه اليومي';
   function setLabel(on){b.textContent=on?ON:OFF;b.setAttribute('data-on',on?'1':'0');}
   function load(){
     if(loading)return loading;
