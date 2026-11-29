@@ -550,7 +550,8 @@ function loadBook(book,force,quiet){
 async function loadBookInner(book,force,quiet){
   if(state.books[book.id]&&!force)return state.books[book.id];
   state.loading[book.id]=0;updateCards();
-  if(!quiet)showOverlay("تحميل "+book.name,"");else setOverlay("تحميل "+book.name,"",-1);
+  const lbl=(state.cached[book.id]&&!force)?"فتح ":"تحميل ";
+  if(!quiet)showOverlay(lbl+book.name,"");else setOverlay(lbl+book.name,"",-1);
   try{
     await ensureMaps();
     let parsed=null;
@@ -653,6 +654,7 @@ async function checkCached(){
     }catch(e){}
   }
   updateCards();
+  setTimeout(async()=>{for(const b of BOOKS){if(state.cached[b.id]&&!state.books[b.id]){try{await loadBook(b,false,true);}catch(e){}await tick();}}},600);
 }
 function searchBoxHTML(ph){
   return `<div class="search-box">
@@ -759,7 +761,7 @@ async function ensureAllBooks(){
   if(!missing.length)return;
   let done=0;
   for(const b of missing){
-    showOverlay("تجهيز البحث الشامل","تحميل "+b.name+" ("+(++done)+" من "+missing.length+")");
+    showOverlay("تجهيز البحث الشامل",(state.cached[b.id]?"فتح ":"تحميل ")+b.name+" ("+(++done)+" من "+missing.length+")");
     let ok=false;
     for(let attempt=1;attempt<=3&&!ok;attempt++){
       try{
