@@ -48,7 +48,7 @@ jobs:
           if test:
               payload["include_subscription_ids"] = [test]
           else:
-              payload["included_segments"] = ["Subscribed Users"]
+              payload["included_segments"] = ["Total Subscriptions"]
           req = urllib.request.Request(
               "https://api.onesignal.com/notifications?c=push",
               data=json.dumps(payload).encode("utf-8"),
