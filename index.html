@@ -1431,13 +1431,14 @@ H4sIAGYyAmsC/9y9a3Ij15UtPBWEf3fXJ1myZXMq7W8KPQeQeBWKRCYxAYVEqwCiCIIgyKJQHdEd4VGQ
   }
   function isOn(O){return !!(O.Notifications.permission&&O.User.PushSubscription.optedIn);}
   ['pointerenter','touchstart','focus'].forEach(function(ev){b.addEventListener(ev,function(){load().catch(function(){});},{once:true,passive:true});});
-  if(Notification.permission==='granted'){load().then(function(O){setLabel(isOn(O));}).catch(function(){});}
+  if(Notification.permission==='granted'){b.disabled=true;load().then(function(O){setLabel(isOn(O));b.disabled=false;}).catch(function(){b.disabled=false;});}
   else setLabel(false);
   b.addEventListener('click',function(){
     if(Notification.permission==='denied'){alert('الإشعارات محظورة لهذا الموقع في إعدادات المتصفح. فعّلها من إعدادات الموقع ثم أعد المحاولة.');return;}
+    var wasOn=b.getAttribute('data-on')==='1';
     b.disabled=true;
     load().then(async function(O){
-      if(isOn(O)){await O.User.PushSubscription.optOut();setLabel(false);}
+      if(wasOn){await O.User.PushSubscription.optOut();setLabel(false);}
       else{await O.Notifications.requestPermission();if(O.Notifications.permission){await O.User.PushSubscription.optIn();}setLabel(isOn(O));}
     }).catch(function(){alert('تعذّر تفعيل التنبيه الآن. حاول مرة أخرى لاحقًا.');}).then(function(){b.disabled=false;});
   });
