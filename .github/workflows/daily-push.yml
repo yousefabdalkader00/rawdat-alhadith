@@ -2,8 +2,8 @@ name: التنبيه اليومي بحديث
 
 on:
   schedule:
-    - cron: "0 9 * * *"
-    - cron: "0 10 * * *"
+    - cron: "3 9 * * *"
+    - cron: "3 10 * * *"
   workflow_dispatch:
     inputs:
       test_subscription_id:
@@ -32,6 +32,9 @@ jobs:
           test = os.environ.get("TEST_ID", "").strip()
           if not test and os.environ.get("EVENT") == "schedule" and now.hour != 12:
               print("Cairo hour is", now.hour, "- skipping (only the 12:00 run sends).")
+              raise SystemExit(0)
+          if os.environ.get("EVENT") == "schedule" and now.date() == datetime.date(2026, 11, 29):
+              print("2026-11-29 was already sent manually - skipping.")
               raise SystemExit(0)
           items = json.load(open("hadith-daily.json", encoding="utf-8"))
           idx = (now.date() - datetime.date(2026, 11, 29)).days % len(items)
