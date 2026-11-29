@@ -12,7 +12,7 @@ on:
         required: false
         default: ""
       test_index:
-        description: "للاختبار فقط: رقم الحديث في القائمة (من 0) بدل حديث اليوم"
+        description: "اختياري: رقم الحديث في القائمة (من 0) بدل حديث اليوم. مع معرّف اشتراك فارغ يُرسل لكل المشتركين"
         required: false
         default: ""
       test_delay_minutes:
@@ -72,7 +72,7 @@ jobs:
                   raise SystemExit(0)
           items = json.load(open("hadith-daily.json", encoding="utf-8"))
           idx = (now.date() - datetime.date(2026, 11, 29)).days % len(items)
-          if test and os.environ.get("TEST_INDEX", "").strip():
+          if os.environ.get("TEST_INDEX", "").strip():
               idx = int(os.environ["TEST_INDEX"]) % len(items)
           h = items[idx]
           text = "«" + h["text"] + "»\n" + "الراوي: " + h["narrator"] + "\n" + h["book"]
