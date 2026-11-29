@@ -5,7 +5,11 @@
   "book": "صحيح البخاري",
   "number": 9,
   "arabicnumber": 9,
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "أبو هريرة رضي الله عنه",
+  "link": "bukhari:9",
+  "sharh": "الإيمان خصال كثيرة تشمل الأقوال والأعمال والاعتقادات، والحياء خُلُق يدعو لفعل الجميل وترك القبيح، وهو من الإيمان.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=6468"
  },
  {
   "id": 2,
@@ -13,7 +17,11 @@
   "book": "صحيح البخاري",
   "number": 13,
   "arabicnumber": 13,
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "أنس بن مالك رضي الله عنه",
+  "link": "bukhari:13",
+  "sharh": "لا يكمل إيمان المسلم حتى يحب لأخيه من الخير ما يحبه لنفسه، ويكره له ما يكرهه لنفسه، وينصحه ويعينه.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=4717"
  },
  {
   "id": 3,
@@ -21,7 +29,11 @@
   "book": "صحيح البخاري",
   "number": 33,
   "arabicnumber": 33,
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "أبو هريرة رضي الله عنه",
+  "link": "bukhari:33",
+  "sharh": "علامات المنافق ثلاث (وليست للحصر): يكذب إذا حدّث، ويُخلف إذا وعد، ويخون إذا اؤتمن.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=65123"
  },
  {
   "id": 4,
@@ -29,7 +41,11 @@
   "book": "صحيح البخاري",
   "number": 69,
   "arabicnumber": 69,
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "أنس بن مالك رضي الله عنه",
+  "link": "bukhari:69",
+  "sharh": "أمر النبي ﷺ بالتيسير على الناس وعدم التشديد عليهم في أمور الدين والدنيا، وبتبشيرهم بالخير وعدم تنفيرهم.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=5866"
  },
  {
   "id": 5,
@@ -37,7 +53,11 @@
   "book": "صحيح البخاري",
   "number": 1195,
   "arabicnumber": 1195,
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "عبد الله بن زيد المازني رضي الله عنه",
+  "link": "bukhari:1195",
+  "sharh": "ذكر العلماء في معناه أنه كروضة من الجنة في نزول الرحمة وحلق الذكر، أو أن العبادة فيه تؤدي إلى الجنة، أو أن موضعه ينتقل إلى الجنة حقيقة.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=65408"
  },
  {
   "id": 6,
@@ -45,7 +65,11 @@
   "book": "صحيح البخاري",
   "number": 1426,
   "arabicnumber": 1426,
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "أبو هريرة رضي الله عنه",
+  "link": "bukhari:1426",
+  "sharh": "أفضل الصدقة ما يخرجه المسلم وهو مستغنٍ عنه، وعليه أن يبدأ بالإنفاق على من يعولهم قبل غيرهم.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=58185"
  },
  {
   "id": 7,
@@ -53,7 +77,11 @@
   "book": "صحيح البخاري",
   "number": 2076,
   "arabicnumber": 2076,
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "جابر بن عبد الله رضي الله عنهما",
+  "link": "bukhari:2076",
+  "sharh": "دعا النبي ﷺ بالرحمة لمن كان سهلًا سمحًا في بيعه وشرائه وفي طلب دَينه، فلا يشدد على الناس.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=3716"
  },
  {
   "id": 8,
@@ -61,7 +89,11 @@
   "book": "صحيح البخاري",
   "number": 2472,
   "arabicnumber": 2472,
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "أبو هريرة رضي الله عنه",
+  "link": "bukhari:2472",
+  "sharh": "رجل وجد غصن شوك في الطريق يؤذي المسلمين فأزاحه، فشكر الله له وغفر له.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=6469"
  },
  {
   "id": 9,
@@ -69,7 +101,9 @@
   "book": "صحيح البخاري",
   "number": 2566,
   "arabicnumber": 2566,
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "أبو هريرة رضي الله عنه",
+  "link": "bukhari:2566"
  },
  {
   "id": 10,
@@ -77,7 +111,11 @@
   "book": "صحيح البخاري",
   "number": 5351,
   "arabicnumber": 5351,
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "أبو مسعود الأنصاري رضي الله عنه",
+  "link": "bukhari:5351",
+  "sharh": "إذا أنفق الرجل على أهله الذين تلزمه نفقتهم وهو يقصد بها وجه الله، فله بها أجر الصدقة.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=6460"
  },
  {
   "id": 11,
@@ -85,7 +123,11 @@
   "book": "صحيح البخاري",
   "number": 5678,
   "arabicnumber": 5678,
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "أبو هريرة رضي الله عنه",
+  "link": "bukhari:5678",
+  "sharh": "ما قدّر الله من مرض إلا قدّر له دواءً، وقد لا يُشفى المريض لجهل بطريقة العلاج أو بتشخيص المرض، لا لعدم وجود الدواء.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=66070"
  },
  {
   "id": 12,
@@ -93,7 +135,9 @@
   "book": "صحيح البخاري",
   "number": 5989,
   "arabicnumber": 5989,
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "عائشة رضي الله عنها",
+  "link": "bukhari:5989"
  },
  {
   "id": 13,
@@ -101,7 +145,11 @@
   "book": "صحيح البخاري",
   "number": 6012,
   "arabicnumber": 6012,
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "أنس بن مالك رضي الله عنه",
+  "link": "bukhari:6012",
+  "sharh": "كل مسلم يغرس غرسًا أو يزرع زرعًا فيأكل منه كائن حي يؤجر عليه، ويستمر أجره ما بقي زرعه.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=3911"
  },
  {
   "id": 14,
@@ -109,7 +157,11 @@
   "book": "صحيح البخاري",
   "number": 6114,
   "arabicnumber": 6114,
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "أبو هريرة رضي الله عنه",
+  "link": "bukhari:6114",
+  "sharh": "القوة الحقيقية ليست قوة الجسد، بل أن يملك الإنسان نفسه ويغلب الشيطان عند الغضب.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=5351"
  },
  {
   "id": 15,
@@ -117,7 +169,11 @@
   "book": "صحيح البخاري",
   "number": 6133,
   "arabicnumber": 6133,
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "أبو هريرة رضي الله عنه",
+  "link": "bukhari:6133",
+  "sharh": "المؤمن لا يصاب من مكان واحد مرتين، فينبغي أن يكون حازمًا حذرًا متيقظًا لا يخدعه أحد بغفلته.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=4928"
  },
  {
   "id": 16,
@@ -125,7 +181,11 @@
   "book": "صحيح البخاري",
   "number": 6307,
   "arabicnumber": 6307,
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "أبو هريرة رضي الله عنه",
+  "link": "bukhari:6307",
+  "sharh": "النبي ﷺ يستغفر ويتوب أكثر من سبعين مرة في اليوم، لكمال عبوديته واستشعاره عظم حق الله، وتعليمًا للأمة.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=4808"
  },
  {
   "id": 17,
@@ -133,7 +193,11 @@
   "book": "صحيح البخاري",
   "number": 6487,
   "arabicnumber": 6487,
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "أبو هريرة رضي الله عنه",
+  "link": "bukhari:6487",
+  "sharh": "النار محاطة بالشهوات التي تحبها النفس من المعاصي، والجنة محاطة بما تكرهه النفس من الطاعة والصبر عن المعصية.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=3702"
  },
  {
   "id": 18,
@@ -141,7 +205,11 @@
   "book": "صحيح البخاري",
   "number": 6508,
   "arabicnumber": 6508,
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "أبو موسى الأشعري رضي الله عنه",
+  "link": "bukhari:6508",
+  "sharh": "ليس المقصود كراهية الموت: المؤمن يحب لقاء الله لما أعد له من الثواب فيحب الله لقاءه، والكافر يكره لقاء الله فيكره الله لقاءه.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=8266"
  },
  {
   "id": 19,
@@ -149,7 +217,11 @@
   "book": "صحيح البخاري",
   "number": 7422,
   "arabicnumber": 7422,
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "أبو هريرة رضي الله عنه",
+  "link": "bukhari:7422",
+  "sharh": "كتب الله عنده فوق العرش أن رحمته أكثر وأغلب من غضبه، وهذا يمنع المسلم من اليأس والقنوط.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=4961"
  },
  {
   "id": 20,
@@ -157,7 +229,11 @@
   "book": "صحيح مسلم",
   "number": 151,
   "arabicnumber": "34",
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "العباس بن عبد المطلب رضي الله عنه",
+  "link": "muslim:151",
+  "sharh": "يجد المؤمن حلاوة الإيمان وانشراح الصدر إن رضي بالله ربًّا وبالإسلام دينًا وبمحمد ﷺ رسولًا.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=65116"
  },
  {
   "id": 21,
@@ -165,7 +241,11 @@
   "book": "صحيح مسلم",
   "number": 162,
   "arabicnumber": "41",
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "جابر بن عبد الله رضي الله عنهما",
+  "link": "muslim:162",
+  "sharh": "المسلم الكامل من سلم الناس من أذى لسانه ويده، والمهاجر من ترك ما حرّم الله.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=10101"
  },
  {
   "id": 22,
@@ -173,7 +253,9 @@
   "book": "صحيح مسلم",
   "number": 172,
   "arabicnumber": "46",
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "أبو هريرة رضي الله عنه",
+  "link": "muslim:172"
  },
  {
   "id": 23,
@@ -181,7 +263,11 @@
   "book": "صحيح مسلم",
   "number": 912,
   "arabicnumber": "408",
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "أبو هريرة رضي الله عنه",
+  "link": "muslim:912",
+  "sharh": "من صلى على النبي ﷺ مرة بأي صيغة صلى الله عليه عشرًا، وصلاة الله على عبده ثناؤه عليه.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=65928"
  },
  {
   "id": 24,
@@ -189,7 +275,11 @@
   "book": "صحيح مسلم",
   "number": 1083,
   "arabicnumber": "482",
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "أبو هريرة رضي الله عنه",
+  "link": "muslim:1083",
+  "sharh": "العبد أقرب ما يكون من ربه وهو ساجد، لأنه يضع أشرف ما فيه على الأرض تذللًا لله، فيُكثر من الدعاء في السجود.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=5382"
  },
  {
   "id": 25,
@@ -197,7 +287,11 @@
   "book": "صحيح مسلم",
   "number": 2322,
   "arabicnumber": "1002.01",
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "أبو مسعود البدري رضي الله عنه",
+  "link": "muslim:2322",
+  "sharh": "إذا أنفق المسلم على أهله الذين تلزمه نفقتهم وهو يقصد بها وجه الله، فله بها أجر الصدقة.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=6460"
  },
  {
   "id": 26,
@@ -205,7 +299,11 @@
   "book": "صحيح مسلم",
   "number": 2426,
   "arabicnumber": "1054",
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "عبد الله بن عمرو بن العاص رضي الله عنهما",
+  "link": "muslim:2426",
+  "sharh": "فاز من أسلم، ورُزق من الحلال قدر حاجته، وجعله الله قانعًا راضيًا بما أعطاه.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=5814"
  },
  {
   "id": 27,
@@ -213,7 +311,11 @@
   "book": "صحيح مسلم",
   "number": 4000,
   "arabicnumber": "1563.01",
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "أبو قتادة الأنصاري رضي الله عنه",
+  "link": "muslim:4000",
+  "sharh": "من أراد أن ينجيه الله من شدائد يوم القيامة فليُمهل المعسر في الدَّين، أو يسقط عنه بعضه أو كله.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=4195"
  },
  {
   "id": 28,
@@ -221,7 +323,11 @@
   "book": "صحيح مسلم",
   "number": 6516,
   "arabicnumber": "2553.01",
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "النواس بن سمعان رضي الله عنه",
+  "link": "muslim:6516",
+  "sharh": "البر حسن الخلق: مع الله بالتقوى، ومع الناس باحتمال الأذى وطيب الكلام. والإثم ما ترددت فيه نفسك وكرهت أن يعرفه الناس.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=4308"
  },
  {
   "id": 29,
@@ -229,7 +335,11 @@
   "book": "صحيح مسلم",
   "number": 6534,
   "arabicnumber": "2561",
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "عبد الله بن عمر رضي الله عنهما",
+  "link": "muslim:6534",
+  "sharh": "نهى النبي ﷺ عن هجر المسلم أخاه فوق ثلاث ليال، وخيرهما من يبدأ بالسلام.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=5365"
  },
  {
   "id": 30,
@@ -237,7 +347,11 @@
   "book": "صحيح مسلم",
   "number": 6540,
   "arabicnumber": "2563.05",
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "أبو هريرة رضي الله عنه",
+  "link": "muslim:6540",
+  "sharh": "أوصى النبي ﷺ بالأخوة: لا تتحاسدوا بتمني زوال النعمة، ولا تتباغضوا (إلا في الله)، ولا تتدابروا بالإعراض والهجر.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=4706"
  },
  {
   "id": 31,
@@ -245,7 +359,11 @@
   "book": "صحيح مسلم",
   "number": 6553,
   "arabicnumber": "2568.03",
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "ثوبان رضي الله عنه",
+  "link": "muslim:6553",
+  "sharh": "من زار أخاه المسلم المريض فهو يجني من ثمار الجنة ما دام جالسًا عنده، تشبيهًا لثوابه بجني الثمر.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=5647"
  },
  {
   "id": 32,
@@ -253,7 +371,11 @@
   "book": "صحيح مسلم",
   "number": 6565,
   "arabicnumber": "2572.05",
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "عائشة رضي الله عنها",
+  "link": "muslim:6565",
+  "sharh": "كل ما يصيب المسلم من مرض وهمّ وحزن وأذى، حتى الشوكة، يكون كفارة لذنوبه.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=3701"
  },
  {
   "id": 33,
@@ -261,7 +383,11 @@
   "book": "صحيح مسلم",
   "number": 6594,
   "arabicnumber": "2590.01",
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "أبو هريرة رضي الله عنه",
+  "link": "muslim:6594",
+  "sharh": "من ستر مسلمًا في الدنيا ستره الله يوم القيامة، والجزاء من جنس العمل.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=3777"
  },
  {
   "id": 34,
@@ -269,7 +395,11 @@
   "book": "صحيح مسلم",
   "number": 6598,
   "arabicnumber": "2592.01",
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "جرير بن عبد الله رضي الله عنه",
+  "link": "muslim:6598",
+  "sharh": "من حُرم الرفق في أموره مع نفسه ومع غيره فقد حُرم الخير كله.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=4939"
  },
  {
   "id": 35,
@@ -277,7 +407,11 @@
   "book": "صحيح مسلم",
   "number": 7229,
   "arabicnumber": "2877.01",
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "جابر بن عبد الله رضي الله عنهما",
+  "link": "muslim:7229",
+  "sharh": "يُطلب من المسلم أن يغلّب الرجاء وحسن الظن بالله عند الموت، بأن الله يرحمه ويعفو عنه.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=3779"
  },
  {
   "id": 36,
@@ -285,7 +419,11 @@
   "book": "صحيح مسلم",
   "number": 7432,
   "arabicnumber": "2965",
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "سعد بن أبي وقاص رضي الله عنه",
+  "link": "muslim:7432",
+  "sharh": "يحب الله التقي الذي يطيعه، والغني الذي استغنى بالله عن الناس، والخفي المتواضع المشغول بعبادته ولا يهمه مدح الناس.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=5545"
  },
  {
   "id": 37,
@@ -293,7 +431,11 @@
   "book": "صحيح مسلم",
   "number": 6841,
   "arabicnumber": "2690.02",
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "أنس بن مالك رضي الله عنه",
+  "link": "muslim:6841",
+  "sharh": "دعاء جامع: حسنة الدنيا (رزق حلال وزوجة صالحة وعلم نافع ونحوه) وحسنة الآخرة (السلامة من عذاب القبر والنار ورضا الله).",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=5502"
  },
  {
   "id": 38,
@@ -301,7 +443,11 @@
   "book": "صحيح مسلم",
   "number": 6904,
   "arabicnumber": "2721.01",
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "عبد الله بن مسعود رضي الله عنه",
+  "link": "muslim:6904",
+  "sharh": "الهدى: الطريق المستقيم، والتقى: فعل الأوامر وترك النواهي، والعفاف: الكف عما لا يحل، والغنى: الاستغناء بالله عن الخلق.",
+  "sharh_src": "hadeethenc.com/api/v1/hadeeths/one/?language=ar&id=3596"
  },
  {
   "id": 39,
@@ -309,7 +455,9 @@
   "book": "صحيح مسلم",
   "number": 6849,
   "arabicnumber": "2697.01",
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "طارق بن أشيم الأشجعي رضي الله عنه",
+  "link": "muslim:6849"
  },
  {
   "id": 40,
@@ -317,7 +465,9 @@
   "book": "صحيح مسلم",
   "number": 6925,
   "arabicnumber": "2731.01",
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "أبو ذر الغفاري رضي الله عنه",
+  "link": "muslim:6925"
  },
  {
   "id": 41,
@@ -325,6 +475,8 @@
   "book": "صحيح مسلم",
   "number": 7156,
   "arabicnumber": "2836",
-  "grade": "صحيح"
+  "grade": "صحيح",
+  "narrator": "أبو هريرة رضي الله عنه",
+  "link": "muslim:7156"
  }
 ]
