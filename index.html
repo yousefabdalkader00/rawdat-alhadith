@@ -1151,6 +1151,29 @@ details.src-sec[open] > summary::before {
     white-space: nowrap;
   }
 }
+
+/* ===== الميزات الجديدة: مفضلة، متابعة، خط، صورة، أبواب، إحصائيات ===== */
+:root{--hsize:18px;}
+.h-text,.isnad-text,.h-excerpt{font-size:var(--hsize);}
+.sharh-box{font-size:calc(var(--hsize) - 2px);}
+.font-btn{padding:6px 9px !important;font-size:13px !important;}
+.fav-star.on{background:var(--accent-soft);border-color:var(--line-strong);}
+.fav-sec{margin:14px 0 4px;}
+.fav-sec h3{font-family:var(--font-ui);font-size:15px;color:var(--ink-soft);margin:0 0 8px;font-weight:700;}
+.fav-item{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:8px;background:var(--card);}
+.fav-open{flex:1;text-align:right;border:0;background:transparent;cursor:pointer;font-family:var(--font-ui);color:var(--ink);padding:0;min-width:0;}
+.fav-book{display:block;font-weight:700;font-size:13.5px;}
+.fav-snip{display:block;color:var(--ink-soft);font-size:12.5px;margin-top:2px;line-height:1.6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.fav-del{border:1px solid var(--line);background:var(--bg-soft);color:var(--ink-soft);border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:15px;line-height:1;flex-shrink:0;}
+.stats-card{border:1px solid var(--line);background:var(--bg-soft);border-radius:12px;padding:10px 14px;margin:12px 0 4px;font-family:var(--font-ui);font-size:13.5px;color:var(--ink);}
+.stats-card b{color:var(--accent-ink);}
+.topics{margin:12px 0 2px;}
+.topics-seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
+.book-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 4px;}
+.chap-list{max-height:60vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin:10px 0;}
+.chap-item{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 12px;cursor:pointer;font-family:var(--font-ui);color:var(--ink);font-size:14px;text-align:right;}
+.chap-item:active{background:var(--bg-soft);}
+.chap-cnt{color:var(--ink-soft);font-size:12px;white-space:nowrap;}
 </style>
 </head>
 <body>
@@ -1161,6 +1184,8 @@ details.src-sec[open] > summary::before {
     <div class="app-title">رَوضة الحديث</div>
     <button id="installBtn" class="icon-btn hidden" aria-label="تثبيت الموقع كتطبيق">تثبيت التطبيق</button>
     <button id="notifBtn" class="icon-btn hidden" aria-label="تفعيل أو إيقاف التنبيه اليومي بحديث">التنبيه اليومي</button>
+    <button id="fontDec" class="icon-btn font-btn" aria-label="تصغير الخط" title="تصغير الخط">أ−</button>
+    <button id="fontInc" class="icon-btn font-btn" aria-label="تكبير الخط" title="تكبير الخط">أ+</button>
     <button id="srcBtn" class="icon-btn" title="عن المصادر" aria-label="المصادر وحدود التغطية">المصادر</button>
   </div>
 </header>
@@ -1330,7 +1355,7 @@ async function fetchWithProgress(url,onP){
 
 /* ==================== نماذج البيانات ==================== */
 /* النموذج الموحد: {n:رقم, t:نص, norm:مُطبَّع, g:[[عالم,حكم_عربي,ضعيف?]], weak:هل ضعّفه أحد} */
-const state={browse:false,loadP:{},loading:{},cached:{},direct:null,fBooks:new Set(),fGrade:"",sort:"",books:{},failedBooks:{},qudsi:null,qudsiMatch:{},sharhCache:{},currentBook:null,tab:"all",query:"",scope:"book",page:0,list:[]};
+const state={browse:false,loadP:{},loading:{},cached:{},direct:null,fBooks:new Set(),fGrade:"",sort:"",books:{},failedBooks:{},qudsi:null,qudsiMatch:{},sharhCache:{},currentBook:null,tab:"all",query:"",scope:"book",page:0,list:[],chapter:null,resumeFrom:null,topic:null};
 
 /* تضعيف بالأحكام العربية (طبعة الرسالة / تحقيق حسين أسد) */
 function isWeakGradeAr(g){
@@ -1352,14 +1377,15 @@ async function gunzipB64(b64){
   return new TextDecoder("utf-8").decode(buf);
 }
 
-let SHARH_MAP=null,SPLIT_MAP=null,mapsPromise=null;
+let SHARH_MAP=null,SPLIT_MAP=null,CHAPTERS=null,mapsPromise=null;
 function ensureMaps(){
   if(mapsPromise)return mapsPromise;
   mapsPromise=(async()=>{
-    const [a,c]=await Promise.all([
+    const [a,c,d]=await Promise.all([
       gunzipB64(document.getElementById("data-sharhmap").textContent),
-      gunzipB64(document.getElementById("data-splitmap").textContent)]);
-    SHARH_MAP=JSON.parse(a);SPLIT_MAP=JSON.parse(c);
+      gunzipB64(document.getElementById("data-splitmap").textContent),
+      gunzipB64(document.getElementById("data-chapters").textContent)]);
+    SHARH_MAP=JSON.parse(a);SPLIT_MAP=JSON.parse(c);CHAPTERS=JSON.parse(d);
   })();
   return mapsPromise;
 }
@@ -1528,7 +1554,7 @@ function searchBoxHTML(ph){
 }
 function renderHome(){
   backBtn.classList.add("hidden");
-  state.currentBook=null;state.scope="all";state.direct=null;
+  state.currentBook=null;state.scope="all";state.direct=null;state.chapter=null;state.resumeFrom=null;state.topic=null;
   app.innerHTML=`
     <section class="hero">
       <div class="kicker">الكتب التسعة · بحث فيها جميعًا</div>
@@ -1537,6 +1563,9 @@ function renderHome(){
     </section>
     ${searchBoxHTML("ابحث في كل الكتب… مثال: من كانت هجرته")}
     <div class="search-hint">البحث يشمل الكتب التسعة. الكتب التي لم تُحمَّل بعد ستُجلب من الإنترنت عند أول بحث (مسند أحمد والدارمي مدمجان في الصفحة). الشرح متاح لعدد محدود من الأحاديث، والتفاصيل في «المصادر».</div>
+    <div id="statsCard"></div>
+    <div id="favSec"></div>
+    <div class="topics" id="topics"></div>
     <div class="filters" id="filters"></div>
     <div class="results-meta" id="rmeta"></div>
     <div id="list"></div>
@@ -1556,14 +1585,15 @@ function renderHome(){
   }
   updateCards();checkCached();
   bindSearch(document.getElementById("q"),"all");
-  if(state.query)refreshList();
+  renderStats();renderFavSection();renderTopics();
+  if(state.query||state.topic)refreshList();
 }
 
 async function openBook(id,directN){
   const book=BOOKS.find(b=>b.id===id);state.pendingDirect=directN;
   let list;
   try{list=await loadBook(book);}catch(e){updateCards();if(directN==null)renderHome();return;}
-  state.currentBook=book;state.tab="all";state.query="";state.scope="book";state.browse=false;state.direct=directN==null?null:String(directN);hideToast();
+  state.currentBook=book;state.tab="all";state.query="";state.scope="book";state.browse=false;state.chapter=null;state.resumeFrom=null;state.topic=null;state.direct=directN==null?null:String(directN);hideToast();
   history.replaceState(null,"",state.direct?("#h="+book.id+":"+state.direct):location.pathname+location.search);
   renderBookView();
 }
@@ -1578,11 +1608,13 @@ function renderBookView(){
     ${book.src==="embed-ahmad"?`<div class="src-line" style="text-align:center">استخراج آلي من ملف الشاملة، فُحص ذاتيًا ولم يُقابَل بعد بشاهد مستقل؛ ١٠ أرقام مطبوعة غير مكتوبة في ملف الشاملة نفسه نصُّها مدموج في الأحاديث المجاورة، و٩١ حديث «الملحق المستدرك» مرقمة «ملحق N».</div>`:""}
     ${book.note?`<div class="notice"><b>تنبيه عن اكتمال المصدر:</b> ${book.note}</div>`:""}
     ${searchBoxHTML("ابحث بالكلمة أو الجملة…")}
+    <div class="book-tools"><button type="button" class="mini-btn" id="chaptersBtn">الأبواب</button><span id="resumeWrap" class="resume-chip"></span></div>
     <div id="filters"></div>
     <div class="results-meta" id="rmeta" aria-live="polite"></div>
     <div id="list"></div>
     <div id="moreWrap"></div>`;
   bindSearch(document.getElementById("q"),"book");
+  document.getElementById("chaptersBtn").onclick=()=>openChapters(book);
   refreshList();
 }
 
@@ -1598,7 +1630,7 @@ function bindSearch(input,defaultScope){
       return;
     }
     if(msg)msg.classList.add("hidden");
-    state.query=v;state.direct=null;state.browse=false;
+    state.query=v;state.direct=null;state.browse=false;state.chapter=null;state.resumeFrom=null;state.topic=null;
     if(state.currentBook)history.replaceState(null,"",location.pathname+location.search);
     input.blur();runSearch(true);
   };
@@ -1648,6 +1680,14 @@ function baseResults(){
   const q=normalize(state.query||"");
   const book=state.currentBook;
   let pool=[];
+  if(state.topic&&!state.query){
+    const terms=state.topic[1].map(t=>normalize(t));
+    for(const b of BOOKS){
+      const bl=state.books[b.id];if(!bl)continue;
+      for(const h of bl){for(const t of terms){if(h.norm.includes(t)){pool.push({book:b,h});break;}}}
+    }
+    return pool;
+  }
   if(!book){
     for(const b of BOOKS){
       const l=state.books[b.id];
@@ -1670,14 +1710,17 @@ function baseResults(){
     for(const h of l)if(h.weak&&(!q||h.norm.includes(q)))pool.push({book,h});
     return pool;
   }
-  if(!q&&!state.browse)return [];
+  if(!q&&!state.browse&&!state.chapter&&!state.resumeFrom)return [];
   if(state.scope==="all"&&q){
     for(const b of BOOKS){
       const bl=state.books[b.id];if(!bl)continue;
       for(const h of bl)if(h.norm.includes(q))pool.push({book:b,h});
     }
   }else{
-    for(const h of l)if(!q||h.norm.includes(q))pool.push({book,h});
+    let arr=l;
+    if(state.chapter)arr=l.slice(state.chapter.from,state.chapter.to+1);
+    if(!q&&state.resumeFrom){const ri=arr.findIndex(x=>String(x.n)===String(state.resumeFrom));if(ri>0)arr=arr.slice(ri);}
+    for(const h of arr)if(!q||h.norm.includes(q))pool.push({book,h});
   }
   return pool;
 }
@@ -1735,13 +1778,16 @@ const PAGE=40;
 function refreshList(){
   const listEl=document.getElementById("list"),meta=document.getElementById("rmeta");
   if(!listEl)return;
+  renderResumeChip();
   hideToast();
   const grid=document.getElementById("grid");
-  if(grid)grid.style.display=state.query?"none":"";
+  const hideAux=!!(state.query||state.topic);
+  if(grid)grid.style.display=hideAux?"none":"";
+  for(const aid of ["favSec","topics","statsCard"]){const a=document.getElementById(aid);if(a)a.style.display=hideAux?"none":"";}
   listEl.innerHTML="";state.page=0;
   const mw=document.getElementById("moreWrap");if(mw)mw.innerHTML="";
   const book=state.currentBook,q=state.query;
-  if(state.direct===null&&state.tab==="all"&&!q&&!state.browse){
+  if(state.direct===null&&state.tab==="all"&&!q&&!state.browse&&!state.chapter&&!state.resumeFrom&&!state.topic){
     state.list=[];
     renderFilters([]);
     if(!book){meta.textContent="";return;}
@@ -1767,17 +1813,27 @@ function refreshList(){
   }else{
     if(state.tab==="qudsi")base="أحاديث قدسية مطابقة · المصدر: الأربعون القدسية (hadith-api). التغطية بحسب المصدر وقد لا تكون شاملة.";
     else if(state.tab==="weak")base="أحاديث حكم عليها أحد المحدثين بالضعف في المصدر.";
+    else if(state.topic)base="موضوع: "+esc(state.topic[0])+" · البحث في الكتب التسعة";
+    else if(state.chapter)base="باب: "+esc(state.chapter.name)+" · من «"+esc(book.name)+"»";
     else if(q){
       const inAll=(state.scope==="all"||!book);
       base=inAll?"نتائج البحث في الكتب التسعة":"نتائج البحث في هذا الكتاب";
-    }else base="تصفّح كامل لـ"+esc(book.name);
+    }else if(state.resumeFrom)base="متابعة القراءة في «"+esc(book.name)+"» من حيث وقفت";
+    else base="تصفّح كامل لـ"+esc(book.name);
     let extra="";
     if(res.length!==raw.length)extra=`<div>بعد التصفية: ${arNum(res.length)} من أصل ${arNum(raw.length)} قبلها.</div>`;
     const failed=BOOKS.filter(b=>state.failedBooks[b.id]&&!state.books[b.id]);
     if(q&&(state.scope==="all"||!book)&&state.tab==="all"&&failed.length){
       extra+=`<div class="badge-warn">النتائج ناقصة: تعذّر تحميل ${failed.map(b=>b.name).join("، ")} رغم المحاولة ثلاث مرات، فلم يُبحث فيه.</div> <button type="button" class="mini-btn" id="retryFailed">إعادة تحميل ما تعذّر</button>`;
     }
-    meta.innerHTML=`<div>${base}</div>${extra}<div class="cnt" id="cnt"></div>`;
+    let banner="";
+    if(state.topic)banner=`<button type="button" class="mini-btn" id="tpClear">إلغاء الموضوع</button>`;
+    else if(state.chapter)banner=`<button type="button" class="mini-btn" id="chAll">عرض الكتاب كاملًا</button>`;
+    else if(state.resumeFrom)banner=`<button type="button" class="mini-btn" id="rsAll">من بداية الكتاب</button>`;
+    meta.innerHTML=`<div>${base}</div>${extra}${banner}<div class="cnt" id="cnt"></div>`;
+    const tpC=document.getElementById("tpClear");if(tpC)tpC.onclick=()=>{state.topic=null;refreshList();};
+    const chA=document.getElementById("chAll");if(chA)chA.onclick=()=>{state.chapter=null;state.browse=true;refreshList();};
+    const rsA=document.getElementById("rsAll");if(rsA)rsA.onclick=()=>{state.resumeFrom=null;state.browse=true;refreshList();};
     const rf=document.getElementById("retryFailed");
     if(rf)rf.onclick=()=>{failed.forEach(b=>delete state.failedBooks[b.id]);runSearch();};
   }
@@ -1934,6 +1990,7 @@ function hadithCard(book,h,q,qudsiNum){
   if(emptyRec)textHTML=`<div class="src-line" style="padding:6px 0">هذا الرقم سجل فارغ في مصدر البيانات (لا نص مسجلًا له) — يُعرض كما هو دون تكميل من عندنا.</div>`;
   const sharh=!emptyRec&&hasSharh(book,h);
   const fbc=!emptyRec?fbOf(book,h):null,fbOK=!!fbc;
+  const fav=isFav(book.id,h.n);
   el.innerHTML=`
     <div class="h-top">
       <span class="h-num">حديث ${arNum(h.n)}</span>
@@ -1947,6 +2004,8 @@ function hadithCard(book,h,q,qudsiNum){
     ${emptyRec?"":`<div class="h-actions">
       ${sharh?`<button type="button" class="mini-btn" data-sharh aria-expanded="false">الشرح</button>`:(fbOK?"":`<span class="no-sharh">لا يوجد شرح لهذا الحديث بعد</span>`)}
       ${fbOK?`<button type="button" class="mini-btn" data-fb aria-expanded="false">${fbc.btn}</button>`:""}
+      <button type="button" class="mini-btn fav-star${fav?" on":""}" data-fav aria-pressed="${fav}">${fav?"★ في المفضلة":"☆ مفضلة"}</button>
+      <button type="button" class="mini-btn" data-img aria-label="مشاركة الحديث كصورة">صورة</button>
       <button type="button" class="mini-btn" data-copy aria-label="نسخ نص الحديث">نسخ</button>
       <button type="button" class="mini-btn" data-share aria-label="مشاركة الحديث">مشاركة</button>
       <button type="button" class="mini-btn" data-link aria-label="نسخ رابط الحديث">رابط الحديث</button>
@@ -1968,6 +2027,11 @@ function hadithCard(book,h,q,qudsiNum){
   if(sb)sb.onclick=ev=>toggleSharh(ev.currentTarget,book,h,el.querySelector(".sharh-box:not(.fb-box)"));
   const fbb=el.querySelector("[data-fb]");
   if(fbb)fbb.onclick=ev=>toggleFB(ev.currentTarget,book,h,el.querySelector(".fb-box"));
+  const fv=el.querySelector("[data-fav]");
+  if(fv)fv.onclick=ev=>toggleFav(book,h,ev.currentTarget);
+  const im=el.querySelector("[data-img]");
+  if(im)im.onclick=ev=>shareImage(book,h,ev.currentTarget);
+  if(!emptyRec)observeCard(el,book,h);
   const cb=el.querySelector("[data-copy]");
   if(cb)cb.onclick=async()=>{toast(await copyText(shareBody(book,h)+"\n"+hadithLink(book,h))?"تم نسخ الحديث":"تعذّر النسخ، انسخ النص يدويًا");};
   const lb=el.querySelector("[data-link]");
@@ -2221,7 +2285,252 @@ document.addEventListener("click",async(e)=>{
   setTimeout(()=>URL.revokeObjectURL(a.href),10000);
 });
 
-window.__test={state,BOOKS,refreshList,currentResults,normalize};
+
+/* ==================== الميزات الجديدة ==================== */
+const store={
+  get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+};
+
+/* ---- ١) المفضلة ---- */
+const FAV_KEY="rawdat_favs";
+let favs=store.get(FAV_KEY,[]);
+if(!Array.isArray(favs))favs=[];
+const isFav=(b,n)=>favs.some(f=>f.b===b&&String(f.n)===String(n));
+function toggleFav(book,h,btn){
+  const was=isFav(book.id,h.n);
+  if(was){favs=favs.filter(f=>!(f.b===book.id&&String(f.n)===String(h.n)));toast("أُزيل من المفضلة");}
+  else{favs.unshift({b:book.id,n:h.n,s:h.t.replace(/\s+/g," ").slice(0,90),ts:Date.now()});toast("أُضيف إلى المفضلة");}
+  store.set(FAV_KEY,favs);
+  if(btn){const on=!was;btn.classList.toggle("on",on);btn.textContent=on?"★ في المفضلة":"☆ مفضلة";btn.setAttribute("aria-pressed",String(on));}
+  renderFavSection();
+}
+function renderFavSection(){
+  const el=document.getElementById("favSec");if(!el)return;
+  if(!favs.length){el.innerHTML="";return;}
+  el.innerHTML=`<section class="fav-sec"><h3>المفضلة (${arNum(favs.length)})</h3>`+
+    favs.slice(0,50).map((f,i)=>{
+      const b=BOOKS.find(x=>x.id===f.b);
+      return `<div class="fav-item"><button type="button" class="fav-open" data-fi="${i}"><span class="fav-book">${b?esc(b.name):esc(f.b)} · حديث ${arNum(f.n)}</span><span class="fav-snip">${esc(f.s||"")}</span></button><button type="button" class="fav-del" data-del="${i}" aria-label="إزالة من المفضلة">×</button></div>`;
+    }).join("")+`</section>`;
+  el.querySelectorAll("[data-fi]").forEach(b=>b.onclick=()=>{const f=favs[+b.dataset.fi];if(f)openBook(f.b,f.n);});
+  el.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const i=+b.dataset.del;favs.splice(i,1);store.set(FAV_KEY,favs);renderFavSection();toast("أُزيل من المفضلة");});
+}
+
+/* ---- ٢) المتابعة من حيث توقفت ---- */
+const PROG_KEY="rawdat_prog";
+let prog=store.get(PROG_KEY,{});
+if(!prog||typeof prog!=="object")prog={};
+function saveProg(bookId,n){
+  n=String(n);
+  if(prog[bookId]===n)return;
+  prog[bookId]=n;store.set(PROG_KEY,prog);
+}
+function renderResumeChip(){
+  const w=document.getElementById("resumeWrap");if(!w)return;
+  const book=state.currentBook;
+  const p=book?prog[book.id]:null;
+  const show=!!(p&&state.direct===null&&!state.query&&!state.chapter&&!state.resumeFrom&&state.tab==="all"&&state.books[book.id]);
+  if(!show){w.innerHTML="";return;}
+  w.innerHTML=`<button type="button" class="mini-btn" id="resumeBtn">كمّل من حيث وقفت: حديث ${arNum(p)}</button>`;
+  document.getElementById("resumeBtn").onclick=()=>{state.resumeFrom=prog[book.id];refreshList();};
+}
+
+/* ---- ٣) حجم الخط ---- */
+const FONT_KEY="rawdat_font";
+const FONT_STEPS=[15.5,16.5,18,20,22.5];
+const FONT_NAMES=["صغير جدًا","صغير","عادي","كبير","كبير جدًا"];
+let fontIdx=store.get(FONT_KEY,2);
+if(!(fontIdx>=0&&fontIdx<FONT_STEPS.length))fontIdx=2;
+function applyFont(){document.documentElement.style.setProperty("--hsize",FONT_STEPS[fontIdx]+"px");}
+
+/* ---- ٤) مشاركة الحديث كصورة ---- */
+function hadithImage(book,h){
+  const full=h.t.trim();
+  const MAX=1200,cut=full.length>MAX;
+  const body=cut?full.slice(0,MAX)+" …":full;
+  const W=1080,pad=64,fontPx=44,lh=Math.round(fontPx*1.9);
+  const cv=document.createElement("canvas");
+  let ctx=cv.getContext("2d");
+  ctx.direction="rtl";
+  ctx.font=fontPx+"px 'Noto Naskh Arabic','Amiri','Traditional Arabic',serif";
+  const maxW=W-2*pad;
+  const words=body.split(/\s+/),lines=[];let line="";
+  for(const w of words){
+    const t=line?line+" "+w:w;
+    if(line&&ctx.measureText(t).width>maxW){lines.push(line);line=w;}else line=t;
+  }
+  if(line)lines.push(line);
+  const headH=170,footLines=3,footH=60+footLines*44+(cut?44:0);
+  const H=headH+lines.length*lh+footH+40;
+  cv.width=W;cv.height=H;
+  ctx=cv.getContext("2d");ctx.direction="rtl";
+  ctx.fillStyle="#ffffff";ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle="#d5d9de";ctx.lineWidth=3;ctx.strokeRect(14,14,W-28,H-28);
+  ctx.fillStyle="#333a45";ctx.textAlign="center";
+  ctx.font="700 46px 'Tajawal','Noto Naskh Arabic',sans-serif";
+  ctx.fillText("رَوضة الحديث",W/2,86);
+  ctx.strokeStyle="#e6e8eb";ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(pad,116);ctx.lineTo(W-pad,116);ctx.stroke();
+  ctx.fillStyle="#1f2328";ctx.textAlign="right";
+  ctx.font=fontPx+"px 'Noto Naskh Arabic','Amiri','Traditional Arabic',serif";
+  let y=headH+lh-20;
+  for(const ln of lines){ctx.fillText(ln,W-pad,y);y+=lh;}
+  y+=16;
+  ctx.strokeStyle="#e6e8eb";ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(W-pad,y);ctx.stroke();
+  ctx.fillStyle="#5f6670";ctx.font="30px 'Tajawal','Noto Naskh Arabic',sans-serif";
+  y+=48;
+  ctx.fillText("— "+book.name+"، حديث رقم "+arNum(h.n),W-pad,y);y+=44;
+  if(h.g&&h.g.length){
+    const gl=h.g.slice(0,2).map(x=>x[0]+": "+x[1]).join(" · ");
+    ctx.fillText("التخريج: "+gl,W-pad,y);y+=44;
+  }
+  const sn=srcInfo(book)[0];
+  ctx.fillText("المصدر: "+sn,W-pad,y);y+=44;
+  if(cut){ctx.fillText("(للنص الكامل: موقع رَوضة الحديث)",W-pad,y);y+=44;}
+  return new Promise(res=>cv.toBlob(b=>res(b),"image/png"));
+}
+async function shareImage(book,h,btn){
+  if(btn)btn.disabled=true;
+  try{
+    const blob=await hadithImage(book,h);
+    if(!blob)throw new Error("no blob");
+    const fname="hadith-"+book.id+"-"+String(h.n).replace(/[^\d\w]+/g,"_")+".png";
+    const file=new File([blob],fname,{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file],title:book.name+" · حديث "+arNum(h.n)});}catch(e){if(e&&e.name!=="AbortError")throw e;}
+    }else{
+      const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fname;
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+      toast("نُزّلت صورة الحديث");
+    }
+  }catch(e){toast("تعذّر إنشاء الصورة");}
+  if(btn)btn.disabled=false;
+}
+
+/* ---- ٥) الأبواب والموضوعات ---- */
+function getChapters(book){
+  const list=state.books[book.id];if(!list)return null;
+  if(book.id==="ahmed"){
+    const out=[];let cur=null;
+    list.forEach((h,i)=>{
+      const k=h.k||"";
+      if(!k)return;
+      if(!cur||cur[0]!==k){cur=[k,i,i];out.push(cur);}else cur[2]=i;
+    });
+    return out.length?out:null;
+  }
+  if(CHAPTERS&&CHAPTERS[book.id])return CHAPTERS[book.id];
+  return null;
+}
+function openChapters(book){
+  const ch=getChapters(book);
+  const mb=document.getElementById("modalBody");
+  lastFocus=document.activeElement;
+  if(!ch||!ch.length){
+    mb.innerHTML=`<h3>الأبواب</h3><p class="src-line" style="margin:10px 0">الأبواب غير متوفرة في مصدر بيانات هذا الكتاب، ولا نضيف تقسيمًا من عندنا.</p><button type="button" class="mini-btn" id="chClose">إغلاق</button>`;
+  }else{
+    mb.innerHTML=`<h3>أبواب ${esc(book.name)} (${arNum(ch.length)})</h3><div class="chap-list">`+
+      ch.map((c,i)=>`<button type="button" class="chap-item" data-ch="${i}"><span>${esc(c[0])}</span><span class="chap-cnt">${arNum(c[2]-c[1]+1)} حديثًا</span></button>`).join("")+
+      `</div><button type="button" class="mini-btn" id="chClose">إغلاق</button>`;
+    mb.querySelectorAll("[data-ch]").forEach(b=>b.onclick=()=>{
+      const c=ch[+b.dataset.ch];
+      state.chapter={name:c[0],from:c[1],to:c[2]};
+      state.browse=false;state.resumeFrom=null;state.query="";state.tab="all";
+      const inp=document.getElementById("q");if(inp)inp.value="";
+      closeModal();refreshList();
+      setTimeout(()=>{const l=document.getElementById("list");if(l)l.scrollIntoView({behavior:"smooth",block:"start"});},200);
+    });
+  }
+  const cl=mb.querySelector("#chClose");if(cl)cl.onclick=closeModal;
+  modalBack.classList.remove("hidden");
+}
+const TOPICS=[
+["الصلاة",["الصلاة"]],
+["الصيام",["الصيام","الصوم"]],
+["الزكاة",["الزكاة"]],
+["الحج والعمرة",["الحج","العمرة"]],
+["الطهارة",["الطهارة","الوضوء"]],
+["الإيمان",["الإيمان"]],
+["الدعاء",["الدعاء"]],
+["الأخلاق",["الأخلاق","الخلق"]],
+["الصدقة",["الصدقة"]],
+["الجهاد",["الجهاد"]],
+["النكاح",["النكاح","الزواج"]],
+["الجنائز",["الجنازة","الجنائز"]],
+["العلم",["العلم"]],
+["الزهد",["الزهد"]],
+["التوبة",["التوبة"]],
+["القرآن",["القرآن"]],
+["الرزق والتجارة",["الرزق","التجارة","البيع"]],
+["بر الوالدين",["الوالدين","أبيه","أمه"]]
+];
+function renderTopics(){
+  const el=document.getElementById("topics");if(!el)return;
+  el.innerHTML=`<span class="f-lab">تصفح بالموضوعات</span><div class="topics-seg">`+
+    TOPICS.map((t,i)=>`<button type="button" class="chip" data-tp="${i}">${esc(t[0])}</button>`).join("")+`</div>`;
+  el.querySelectorAll("[data-tp]").forEach(b=>b.onclick=()=>runTopic(TOPICS[+b.dataset.tp]));
+}
+async function runTopic(t){
+  state.topic=t;state.query="";state.direct=null;state.browse=false;state.chapter=null;state.resumeFrom=null;state.scope="all";state.tab="all";
+  const inp=document.getElementById("q");if(inp)inp.value="";
+  await ensureAllBooks();
+  if(!state.topic)return;
+  refreshList();
+  const m=document.getElementById("filters")||document.getElementById("rmeta");
+  if(m)setTimeout(()=>m.scrollIntoView({behavior:"smooth",block:"start"}),250);
+}
+
+/* ---- ٦) إحصائيات القراءة ---- */
+const STATS_KEY="rawdat_stats";
+let stats=store.get(STATS_KEY,{total:0,days:{},read:{}});
+if(!stats||typeof stats!=="object")stats={total:0,days:{},read:{}};
+if(!stats.days)stats.days={};if(!stats.read)stats.read={};if(!stats.total)stats.total=0;
+function dayStr(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function markRead(book,h){
+  const k=book.id+":"+h.n,t=dayStr(new Date());
+  if(stats.read[k])return;
+  stats.read[k]=t;stats.total++;stats.days[t]=(stats.days[t]||0)+1;
+  store.set(STATS_KEY,stats);renderStats();
+}
+function streak(){
+  let s=0;const d=new Date();
+  if(!stats.days[dayStr(d)])d.setDate(d.getDate()-1);
+  for(;;){if(stats.days[dayStr(d)]){s++;d.setDate(d.getDate()-1);}else break;}
+  return s;
+}
+function renderStats(){
+  const el=document.getElementById("statsCard");if(!el)return;
+  if(!stats.total){el.innerHTML="";return;}
+  el.innerHTML=`<div class="stats-card">قرأت <b>${arNum(stats.total)}</b> حديثًا · اليوم: <b>${arNum(stats.days[dayStr(new Date())]||0)}</b> · أيام متتالية: <b>${arNum(streak())}</b></div>`;
+}
+
+/* ---- تتبع القراءة والموضع ---- */
+let io=null;
+function observeCard(el,book,h){
+  try{
+    if(!("IntersectionObserver" in window))return;
+    if(!io)io=new IntersectionObserver(es=>{
+      for(const e of es){
+        if(e.isIntersecting&&e.target.__hd){
+          const d=e.target.__hd;
+          markRead(d.b,d.h);
+          if(state.browse||state.chapter)saveProg(d.b.id,d.h.n);
+          io.unobserve(e.target);
+        }
+      }
+    },{threshold:0.6});
+    el.__hd={b:book,h};io.observe(el);
+  }catch(e){}
+}
+
+applyFont();
+const fIn=document.getElementById("fontInc"),fDe=document.getElementById("fontDec");
+if(fIn)fIn.onclick=()=>{if(fontIdx<FONT_STEPS.length-1){fontIdx++;store.set(FONT_KEY,fontIdx);applyFont();toast("حجم الخط: "+FONT_NAMES[fontIdx]);}};
+if(fDe)fDe.onclick=()=>{if(fontIdx>0){fontIdx--;store.set(FONT_KEY,fontIdx);applyFont();toast("حجم الخط: "+FONT_NAMES[fontIdx]);}};
+
+window.__test={state,BOOKS,refreshList,currentResults,normalize,renderHome,openBook,toggleFav,isFav,getChapters,markRead,streak,applyFont,hadithImage,TOPICS,runTopic,openChapters,get favs(){return favs;},get prog(){return prog;},get stats(){return stats;}};
 renderHome();
 window.addEventListener("load",()=>{
   const m=/^#h=([a-z]+):(\d+)$/.exec(location.hash||"");
@@ -2231,6 +2540,9 @@ window.addEventListener("hashchange",()=>{
   const m=/^#h=([a-z]+):(\d+)$/.exec(location.hash||"");
   if(m&&BOOKS.some(b=>b.id===m[1]))openBook(m[1],m[2]);
 });
+</script>
+<script type="text/plain" id="data-chapters">
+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
 </script>
 <script type="text/plain" id="data-sharhmap">
 H4sIAHkCDGsC/1VaSbIlx5G7y19zET7EpNuUjAtWS6WF1LReyHj39gDgxcfVt7D8mRnpAwBHvP9+
