@@ -1,0 +1,65 @@
+name: التنبيه اليومي بحديث
+
+on:
+  schedule:
+    - cron: "0 9 * * *"
+    - cron: "0 10 * * *"
+  workflow_dispatch:
+    inputs:
+      test_subscription_id:
+        description: "للاختبار فقط: معرّف اشتراك واحد (اتركه فارغًا للإرسال الفعلي لكل المشتركين)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send daily hadith
+        env:
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+          TEST_ID: ${{ github.event.inputs.test_subscription_id }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import os, json, datetime, urllib.request, urllib.error
+          from zoneinfo import ZoneInfo
+          now = datetime.datetime.now(ZoneInfo("Africa/Cairo"))
+          test = os.environ.get("TEST_ID", "").strip()
+          if not test and os.environ.get("EVENT") == "schedule" and now.hour != 12:
+              print("Cairo hour is", now.hour, "- skipping (only the 12:00 run sends).")
+              raise SystemExit(0)
+          items = json.load(open("hadith-daily.json", encoding="utf-8"))
+          idx = (now.date() - datetime.date(2026, 11, 29)).days % len(items)
+          h = items[idx]
+          text = h["text"] + "\n" + h["book"]
+          payload = {
+              "app_id": "7a4e9513-4c4a-4083-a565-8f9540d21cb7",
+              "target_channel": "push",
+              "headings": {"en": "رَوضة الحديث", "ar": "رَوضة الحديث"},
+              "contents": {"en": text, "ar": text},
+              "url": "https://yousefabdalkader00.github.io/rawdat-alhadith/",
+              "ttl": 43200,
+          }
+          if test:
+              payload["include_subscription_ids"] = [test]
+          else:
+              payload["included_segments"] = ["Subscribed Users"]
+          req = urllib.request.Request(
+              "https://api.onesignal.com/notifications?c=push",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json; charset=utf-8",
+                       "Authorization": "Key " + os.environ["ONESIGNAL_API_KEY"]},
+              method="POST")
+          try:
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  print("status", r.status, r.read().decode()[:300])
+          except urllib.error.HTTPError as e:
+              print("HTTP error", e.code, e.read().decode()[:300])
+              raise SystemExit(1)
+          print("hadith index", idx, "test" if test else "all subscribers")
+          PY
