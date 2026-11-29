@@ -2,17 +2,23 @@ name: التنبيه اليومي بحديث
 
 on:
   schedule:
-    - cron: "3 9 * * *"
-    - cron: "3 10 * * *"
+    - cron: "3 6 * * *"
+    - cron: "3 7 * * *"
+    - cron: "3 8 * * *"
   workflow_dispatch:
     inputs:
       test_subscription_id:
         description: "للاختبار فقط: معرّف اشتراك واحد (اتركه فارغًا للإرسال الفعلي لكل المشتركين)"
         required: false
         default: ""
+      test_delay_minutes:
+        description: "للاختبار فقط مع المعرّف: جدولة الإرسال بعد كم دقيقة (0 = فورًا)"
+        required: false
+        default: "0"
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   send:
@@ -24,18 +30,41 @@ jobs:
           ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
           TEST_ID: ${{ github.event.inputs.test_subscription_id }}
           EVENT: ${{ github.event_name }}
+          TEST_DELAY: ${{ github.event.inputs.test_delay_minutes }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
         run: |
           python3 - <<'PY'
           import os, json, datetime, urllib.request, urllib.error
           from zoneinfo import ZoneInfo
-          now = datetime.datetime.now(ZoneInfo("Africa/Cairo"))
+          tz = ZoneInfo("Africa/Cairo")
+          now = datetime.datetime.now(tz)
           test = os.environ.get("TEST_ID", "").strip()
-          if not test and os.environ.get("EVENT") == "schedule" and now.hour != 12:
-              print("Cairo hour is", now.hour, "- skipping (only the 12:00 run sends).")
-              raise SystemExit(0)
-          if os.environ.get("EVENT") == "schedule" and now.date() == datetime.date(2026, 11, 29):
-              print("2026-11-29 was already sent manually - skipping.")
-              raise SystemExit(0)
+          event = os.environ.get("EVENT")
+          target = now.replace(hour=12, minute=0, second=0, microsecond=0)
+          payload_extra = {}
+          if test:
+              delay = int(os.environ.get("TEST_DELAY", "0") or 0)
+              if delay > 0:
+                  payload_extra["send_after"] = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=delay)).isoformat()
+          else:
+              # Scheduled runs happen before 12:00 Cairo. OneSignal itself delivers at exactly 12:00 (send_after).
+              # Several runs are scheduled as backups; only the first successful one sends.
+              if event == "schedule":
+                  api = "https://api.github.com/repos/" + os.environ["REPO"] + "/actions/workflows/daily-push.yml/runs?event=schedule&per_page=20"
+                  rq = urllib.request.Request(api, headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json"})
+                  runs = json.load(urllib.request.urlopen(rq, timeout=30))["workflow_runs"]
+                  for r in runs:
+                      created = datetime.datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")).astimezone(tz)
+                      if str(r["id"]) != os.environ["RUN_ID"] and created.date() == now.date() and r["conclusion"] in ("success", None) and r["status"] in ("completed", "in_progress", "queued"):
+                          print("An earlier scheduled run today already handled the send:", r["id"], "- skipping.")
+                          raise SystemExit(0)
+              if now < target:
+                  payload_extra["send_after"] = target.isoformat()
+              elif now >= target + datetime.timedelta(hours=1):
+                  print("Too late today (after 13:00 Cairo) - skipping.")
+                  raise SystemExit(0)
           items = json.load(open("hadith-daily.json", encoding="utf-8"))
           idx = (now.date() - datetime.date(2026, 11, 29)).days % len(items)
           h = items[idx]
@@ -48,6 +77,7 @@ jobs:
               "url": "https://yousefabdalkader00.github.io/rawdat-alhadith/",
               "ttl": 43200,
           }
+          payload.update(payload_extra)
           if test:
               payload["include_subscription_ids"] = [test]
           else:
@@ -60,9 +90,13 @@ jobs:
               method="POST")
           try:
               with urllib.request.urlopen(req, timeout=30) as r:
-                  print("status", r.status, r.read().decode()[:300])
+                  body = r.read().decode()
+                  print("status", r.status, body[:300])
           except urllib.error.HTTPError as e:
               print("HTTP error", e.code, e.read().decode()[:300])
               raise SystemExit(1)
-          print("hadith index", idx, "test" if test else "all subscribers")
+          if '"errors"' in body and '"id":""' in body.replace(" ", ""):
+              print("OneSignal reported no recipients")
+              raise SystemExit(1)
+          print("hadith index", idx, "test" if test else "all subscribers", "send_after:", payload.get("send_after", "now"))
           PY
