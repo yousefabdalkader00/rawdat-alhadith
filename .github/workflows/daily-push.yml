@@ -11,6 +11,10 @@ on:
         description: "للاختبار فقط: معرّف اشتراك واحد (اتركه فارغًا للإرسال الفعلي لكل المشتركين)"
         required: false
         default: ""
+      test_index:
+        description: "للاختبار فقط: رقم الحديث في القائمة (من 0) بدل حديث اليوم"
+        required: false
+        default: ""
       test_delay_minutes:
         description: "للاختبار فقط مع المعرّف: جدولة الإرسال بعد كم دقيقة (0 = فورًا)"
         required: false
@@ -31,6 +35,7 @@ jobs:
           TEST_ID: ${{ github.event.inputs.test_subscription_id }}
           EVENT: ${{ github.event_name }}
           TEST_DELAY: ${{ github.event.inputs.test_delay_minutes }}
+          TEST_INDEX: ${{ github.event.inputs.test_index }}
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
@@ -67,14 +72,21 @@ jobs:
                   raise SystemExit(0)
           items = json.load(open("hadith-daily.json", encoding="utf-8"))
           idx = (now.date() - datetime.date(2026, 11, 29)).days % len(items)
+          if test and os.environ.get("TEST_INDEX", "").strip():
+              idx = int(os.environ["TEST_INDEX"]) % len(items)
           h = items[idx]
-          text = h["text"] + "\n" + h["book"]
+          text = "«" + h["text"] + "»\n" + "الراوي: " + h["narrator"] + "\n" + h["book"]
+          if h.get("sharh"):
+              text += "\n\nالشرح المبسط: " + h["sharh"]
+          site = "https://yousefabdalkader00.github.io/rawdat-alhadith/"
           payload = {
               "app_id": "7a4e9513-4c4a-4083-a565-8f9540d21cb7",
               "target_channel": "push",
               "headings": {"en": "رَوضة الحديث", "ar": "رَوضة الحديث"},
               "contents": {"en": text, "ar": text},
-              "url": "https://yousefabdalkader00.github.io/rawdat-alhadith/",
+              "url": site + "#h=" + h["link"],
+              "chrome_web_icon": site + "favicon-192.png",
+              "chrome_web_badge": site + "favicon-96.png",
               "ttl": 43200,
           }
           payload.update(payload_extra)
