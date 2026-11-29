@@ -65,9 +65,9 @@ jobs:
                       if str(r["id"]) != os.environ["RUN_ID"] and created.date() == now.date() and r["conclusion"] in ("success", None) and r["status"] in ("completed", "in_progress", "queued"):
                           print("An earlier scheduled run today already handled the send:", r["id"], "- skipping.")
                           raise SystemExit(0)
-              if now < target:
+              if event == "schedule" and now < target:
                   payload_extra["send_after"] = target.isoformat()
-              elif now >= target + datetime.timedelta(hours=1):
+              elif event == "schedule" and now >= target + datetime.timedelta(hours=1):
                   print("Too late today (after 13:00 Cairo) - skipping.")
                   raise SystemExit(0)
           items = json.load(open("hadith-daily.json", encoding="utf-8"))
