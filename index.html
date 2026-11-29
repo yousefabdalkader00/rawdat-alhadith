@@ -294,6 +294,7 @@ details.src-sec[open]>summary::before{content:"▾ ";}
     <button id="backBtn" class="back-btn hidden" aria-label="رجوع إلى الصفحة الرئيسية" title="رجوع">→</button>
     <div class="app-title">رَوضة الحديث</div>
     <button id="installBtn" class="icon-btn hidden" aria-label="تثبيت الموقع كتطبيق">تثبيت التطبيق</button>
+    <button id="notifBtn" class="icon-btn hidden" aria-label="تفعيل أو إيقاف التنبيه اليومي بحديث">التنبيه اليومي</button>
     <button id="srcBtn" class="icon-btn" title="عن المصادر" aria-label="المصادر وحدود التغطية">المصادر</button>
   </div>
 </header>
@@ -1320,7 +1321,7 @@ H4sIAGYyAmsC/9y9a3Ij15UtPBWEf3fXJ1myZXMq7W8KPQeQeBWKRCYxAYVEqwCiCIIgyKJQHdEd4VGQ
 <script>
 (function(){
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
-    addEventListener('load',function(){navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'./'}).catch(function(){});});
+    addEventListener('load',function(){navigator.serviceWorker.getRegistration('./').then(function(r){if(!r)return navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'./'});}).catch(function(){});});
   }
   var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
   if(standalone)return;
@@ -1336,6 +1337,43 @@ H4sIAGYyAmsC/9y9a3Ij15UtPBWEf3fXJ1myZXMq7W8KPQeQeBWKRCYxAYVEqwCiCIIgyKJQHdEd4VGQ
     h.querySelector('button').onclick=function(){h.remove();try{localStorage.setItem('rawdat_ios_hint','1');}catch(e){}};
     var hd=document.querySelector('.topbar');if(hd&&hd.parentNode)hd.parentNode.insertBefore(h,hd.nextSibling);
   }
+})();
+</script>
+<script>
+(function(){
+  var b=document.getElementById('notifBtn');
+  if(!b||!('serviceWorker' in navigator)||!('Notification' in window)||!('PushManager' in window)||location.protocol!=='https:')return;
+  b.classList.remove('hidden');
+  var OS=null,loading=null,ON='إيقاف التنبيه اليومي',OFF='التنبيه اليومي';
+  function setLabel(on){b.textContent=on?ON:OFF;b.setAttribute('data-on',on?'1':'0');}
+  function load(){
+    if(loading)return loading;
+    loading=new Promise(function(res,rej){
+      window.OneSignalDeferred=window.OneSignalDeferred||[];
+      var dir=location.pathname.replace(/[^\/]*$/,'');
+      OneSignalDeferred.push(async function(O){
+        try{
+          await O.init({appId:'7a4e9513-4c4a-4083-a565-8f9540d21cb7',safari_web_id:'web.onesignal.auto.18f55e14-9585-4855-a0ee-ea6515e10e22',serviceWorkerPath:dir.replace(/^\//,'')+'OneSignalSDKWorker.js',serviceWorkerParam:{scope:dir},notifyButton:{enable:false},promptOptions:{slidedown:{prompts:[]}}});
+          OS=O;res(O);
+        }catch(e){rej(e);}
+      });
+      var sc=document.createElement('script');sc.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';sc.defer=true;sc.onerror=function(){rej(new Error('sdk'));};document.head.appendChild(sc);
+    });
+    loading.catch(function(){loading=null;});
+    return loading;
+  }
+  function isOn(O){return !!(O.Notifications.permission&&O.User.PushSubscription.optedIn);}
+  ['pointerenter','touchstart','focus'].forEach(function(ev){b.addEventListener(ev,function(){load().catch(function(){});},{once:true,passive:true});});
+  if(Notification.permission==='granted'){load().then(function(O){setLabel(isOn(O));}).catch(function(){});}
+  else setLabel(false);
+  b.addEventListener('click',function(){
+    if(Notification.permission==='denied'){alert('الإشعارات محظورة لهذا الموقع في إعدادات المتصفح. فعّلها من إعدادات الموقع ثم أعد المحاولة.');return;}
+    b.disabled=true;
+    load().then(async function(O){
+      if(isOn(O)){await O.User.PushSubscription.optOut();setLabel(false);}
+      else{await O.Notifications.requestPermission();if(O.Notifications.permission){await O.User.PushSubscription.optIn();}setLabel(isOn(O));}
+    }).catch(function(){alert('تعذّر تفعيل التنبيه الآن. حاول مرة أخرى لاحقًا.');}).then(function(){b.disabled=false;});
+  });
 })();
 </script>
 <script data-goatcounter='https://rawdatalhadith.goatcounter.com/count' async src='//gc.zgo.at/count.js'></script>
