@@ -1378,10 +1378,12 @@ async function gunzipB64(b64){
 }
 
 async function fetchGz(url){
-  const r=await fetch(url);
-  if(!r.ok)throw new Error("HTTP "+r.status);
+  const urls=Array.isArray(url)?url:[url];
+  const rs=await Promise.all(urls.map(u=>fetch(u)));
+  for(const r of rs)if(!r.ok)throw new Error("HTTP "+r.status);
+  const bl=await Promise.all(rs.map(r=>r.blob()));
   const ds=new DecompressionStream("gzip");
-  const buf=await new Response(r.body.pipeThrough(ds)).arrayBuffer();
+  const buf=await new Response(new Blob(bl).stream().pipeThrough(ds)).arrayBuffer();
   return new TextDecoder("utf-8").decode(buf);
 }
 let SHARH_MAP=null,SPLIT_MAP=null,CHAPTERS=null,mapsPromise=null;
@@ -1458,7 +1460,7 @@ async function loadBookInner(book,force,quiet){
     if(!parsed&&(book.src==="embed-ahmad"||book.src==="embed-darimi")){
       setOverlay("فك ضغط "+book.name+" (بيانات مدمجة)","قد يستغرق ثوانٍ لحجم المسند الكامل",-1);
       await tick();
-      const txt=await fetchGz(book.src==="embed-ahmad"?"d-ahmad.gz":"d-darimi.gz");
+      const txt=await fetchGz(book.src==="embed-ahmad"?["d-ahmad1.gz","d-ahmad2.gz","d-ahmad3.gz"]:"d-darimi.gz");
       setOverlay("تجهيز "+book.name,"",-1);
       await tick();
       parsed=parseBook(book,JSON.parse(txt));
