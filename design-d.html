@@ -289,6 +289,19 @@ body.has-h #fontDec,body.has-h #fontInc{display:inline-block}
 #resumeWrap{display:none}
 .f-group:has([data-seg=grade]),.f-group:has([data-seg=tab]){display:none}
 .fsec .src-links{display:none}
+
+.book-head h2{display:none}
+.book-sub{font-size:18px;font-weight:700;color:var(--ink);margin:12px 0 10px;line-height:1.6}
+.h-excerpt{display:none!important}
+.h-card{display:flex;flex-direction:column}
+.h-card>*{order:6}
+.h-card>.h-sub,.h-card>.h-top{order:0}
+.h-card>.h-bab{order:1}
+.h-card>.h-text{order:2}
+.h-card>[data-more]{order:3;align-self:flex-start}
+.h-card>.isnad-btn{order:4;align-self:flex-start;margin:6px 0 4px}
+.h-card>.isnad-text{order:5}
+#list>.h-card:only-child .isnad-btn{margin-top:6px}
 </style>
 </head>
 <body>
@@ -421,7 +434,7 @@ function dress(){
       o.appendChild(m);
     }
     var st=c.querySelector('.b-state');
-    if(st&&!/جارٍ|تعذّر/.test(st.textContent)&&!/حديث$/.test(st.textContent)){var t=CNT[c.dataset.id].toLocaleString('ar-EG')+' حديث';if(st.textContent!==t)st.textContent=t;}
+    if(st&&!/جارٍ|تعذّر/.test(st.textContent)&&!/حديث$/.test(st.textContent)){var t=CNT[c.dataset.id].toLocaleString('ar-EG',{useGrouping:false})+' حديث';if(st.textContent!==t)st.textContent=t;}
   });
   if(!$('#secBooks')){var h=document.createElement('div');h.className='sec-h';h.id='secBooks';h.style.order=11;h.innerHTML='<b>الكتب التسعة</b>';g.parentNode.insertBefore(h,g);}
   }
@@ -430,6 +443,17 @@ function dress(){
   document.querySelectorAll('.h-card').forEach(function(c){
     var main=c.querySelector('.h-actions-main'),fav=c.querySelector('[data-fav]');
     if(main&&fav&&fav.parentNode!==main){main.insertBefore(fav,main.lastElementChild);}
+  });
+  document.querySelectorAll('.cnt').forEach(function(e){
+    var t=e.textContent,n=t.replace(/يُ?عرض\s+(\S+)\s+من أصل\s+(\S+)\s+نتيجة/,'$1 من $2');
+    if(n!==t&&!e.children.length)e.textContent=n;
+  });
+  document.querySelectorAll('.book-sub').forEach(function(e){
+    var h=document.querySelector('.book-head h2');if(!h||e.dataset.d)return;
+    var bk=(typeof BOOKS!=='undefined')&&BOOKS.find(function(x){return x.name===h.textContent.trim();});
+    if(!bk)return;
+    var n=(typeof state!=='undefined'&&state.books[bk.id])?state.books[bk.id].length:CNT[bk.id];
+    e.textContent=bk.name+' \u00b7 '+n.toLocaleString('ar-EG',{useGrouping:false})+' حديثًا';e.dataset.d='1';
   });
   document.body.classList.toggle('has-h',!!document.querySelector('.h-card'));
   document.querySelectorAll('#list>.h-card:only-child').forEach(function(c){
