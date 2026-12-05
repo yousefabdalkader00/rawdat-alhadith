@@ -14,30 +14,33 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="https://yousefabdalkader00.github.io/rawdat-alhadith/favicon-96.png">
 <style>
-:root{--bg:#fbf8f1;--ink:#1c2b23;--mut:#5d6b62;--grn:#14532d;--gold:#a9791c;--line:#e3ddcf}
+:root{--bg:#fff;--ink:#14213d;--mut:#5d6b82;--blue:#1a56a6;--tint:#eaf1fb;--field:#f2f5fa;--line:#e3e9f2}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Amiri","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.9;font-size:17px}
-.wrap{max-width:820px;margin:0 auto;padding:18px 16px 48px}
-a{color:var(--grn)}
-header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:18px;flex-wrap:wrap}
-.brand{font-weight:700;font-size:20px;text-decoration:none;color:var(--grn)}
-.brand span{color:var(--gold)}
-nav.crumb{font-size:14px;color:var(--mut)}
-h1{font-size:27px;line-height:1.5;margin:6px 0 10px}
-h2{font-size:21px;margin:26px 0 10px;color:var(--grn)}
-.lead{color:var(--mut);margin:0 0 14px}
-.had{border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px 14px;margin:12px 0}
-.had .meta{font-size:13.5px;color:var(--mut);margin-bottom:6px;display:flex;gap:10px;flex-wrap:wrap}
-.had .txt{margin:0;white-space:pre-wrap}
-.had .grade{font-size:13.5px;color:var(--gold);margin-top:8px}
-table{width:100%;border-collapse:collapse;font-size:15px}
-td,th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:right}
-th{color:var(--mut);font-weight:600}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Kufi Arabic","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,sans-serif;line-height:1.8;font-size:16px;overflow-x:hidden}
+.wrap{max-width:720px;margin:0 auto;padding:12px 18px 48px}
+a{color:var(--blue)}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0 12px;margin-bottom:6px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:19px;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--blue)}
+nav.crumb{font-size:13px}
+nav.crumb a{display:inline-block;background:var(--field);color:var(--blue);border-radius:10px;padding:5px 14px;text-decoration:none;font-weight:600}
+h1{font-size:23px;line-height:1.6;margin:10px 0 8px;font-weight:700}
+h2{font-size:17px;margin:26px 0 10px;color:var(--ink);font-weight:700}
+.lead{color:var(--mut);margin:0 0 14px;font-size:15px}
+.had{border:1px solid var(--line);background:#fff;border-radius:18px;padding:14px 16px;margin:12px 0;box-shadow:0 2px 12px rgba(20,33,61,.06)}
+.had .meta{font-size:12.5px;color:var(--mut);margin-bottom:8px;display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-weight:600}
+.had .meta a{background:var(--tint);color:var(--blue);border-radius:10px;padding:2px 12px;text-decoration:none}
+.had .txt{margin:0;white-space:pre-wrap;font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;font-size:19px;line-height:2.2}
+.had .grade{font-size:12.5px;color:var(--blue);background:var(--tint);border-radius:10px;padding:2px 12px;margin-top:10px;display:inline-block;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+td,th{border-bottom:1px solid var(--line);padding:9px 6px;text-align:right}
+th{color:var(--mut);font-weight:600;font-size:13px}
 ul.links{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
-ul.links li a{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:14px;text-decoration:none}
-.cta{display:inline-block;background:var(--grn);color:#fff;text-decoration:none;padding:10px 18px;border-radius:10px;margin:14px 0}
-footer{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;font-size:14px;color:var(--mut)}
-.note{font-size:14px;color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:14px 0}
+ul.links li a{display:inline-block;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:7px 16px;font-size:13.5px;text-decoration:none;color:var(--ink)}
+.cta{display:block;text-align:center;background:var(--blue);color:#fff;text-decoration:none;padding:12px 18px;border-radius:12px;margin:14px 0;font-weight:700}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--mut)}
+.note{font-size:13.5px;color:var(--mut);background:var(--field);border-radius:14px;padding:10px 14px;margin:14px 0}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "رَوضة الحديث", "item": "https://yousefabdalkader00.github.io/rawdat-alhadith/"}, {"@type": "ListItem", "position": 2, "name": "فهرس الكتب والموضوعات", "item": "https://yousefabdalkader00.github.io/rawdat-alhadith/books.html"}, {"@type": "ListItem", "position": 3, "name": "أحاديث بر الوالدين", "item": "https://yousefabdalkader00.github.io/rawdat-alhadith/topic-t18.html"}]}</script>
 </head>
