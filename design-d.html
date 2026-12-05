@@ -264,6 +264,22 @@ body{font-family:var(--ui);background:#fff;color:var(--ink);line-height:1.8;min-
 .icon-btn{flex:0 0 auto;padding:6px 10px;font-size:12px}
 #list>.h-card:only-child .h-excerpt{display:none}
 #list>.h-card:only-child .isnad-btn{margin-top:0}
+
+#installBtn{display:none!important}
+.hero{display:none!important}
+#fontDec,#fontInc{display:none}
+body.has-h #fontDec,body.has-h #fontInc{display:inline-block}
+#statsCard:empty,#favSec:empty,#filters:empty,#rmeta:empty,#moreWrap:empty,#list:empty{display:none}
+.sec-h{margin:14px 0 10px}
+.topics .sec-h{margin-top:16px}
+.b-ex{background:var(--field);color:var(--ink);font-size:15.5px;line-height:1.9;padding:10px 12px;min-height:0;border-radius:12px;margin:0 14px 14px;width:auto}
+.b-meta{padding:14px 14px 10px}
+.book-card .b-name{font-size:16px;color:var(--ink)}
+.b-state{font-size:12.5px;color:var(--blue);font-weight:600;margin-top:2px}
+.book-card .b-open{align-items:stretch}
+.book-card{background:#fff}
+.h-sub{font-size:13px;color:var(--soft);font-weight:600;margin:0 0 10px}
+#app:has(#list>.h-card:only-child) .h-top,#app:has(#list>.h-card:only-child) .book-sub,#app:has(#list>.h-card:only-child) .cnt{display:none}
 </style>
 </head>
 <body>
@@ -368,6 +384,7 @@ body{font-family:var(--ui);background:#fff;color:var(--ink);line-height:1.8;min-
 </div></footer>
 <script>(function(){
 var EX={bukhari:"إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى",muslim:"الدين النصيحة",abudawud:"من سلك طريقًا يلتمس فيه علمًا سهّل الله له به طريقًا إلى الجنة",tirmidhi:"اتق الله حيثما كنت، وأتبع السيئة الحسنة تمحها، وخالق الناس بخلق حسن",nasai:"كل بدعة ضلالة، وكل ضلالة في النار",ibnmajah:"لا ضرر ولا ضرار",malik:"بُعثت لأتمم حسن الأخلاق",ahmed:"الراحمون يرحمهم الرحمن، ارحموا من في الأرض يرحمكم من في السماء",darimi:"نضّر الله امرأً سمع مقالتي فوعاها فأدّاها كما سمعها"};
+var CNT={bukhari:7589,muslim:7563,abudawud:5274,tirmidhi:3998,nasai:5765,ibnmajah:4343,malik:1858,ahmed:27768,darimi:3545};
 var I={home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',books:'<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21V5"/><path d="M9 8h6"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',fav:'<path d="M12 20s-7-4.6-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.400-7 10-7 10z"/>',more:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/>'};
 var T=[["home","الرئيسية"],["books","الكتب"],["search","بحث"],["fav","المحفوظات"],["more","المصادر"]];
 var bar=document.createElement('nav');bar.className='tabbar';bar.setAttribute('aria-label','التنقل');
@@ -389,12 +406,15 @@ mark('home');
 function dress(){
   var g=$('#grid');
   if(g){g.querySelectorAll('.book-card').forEach(function(c){
-    if(c.querySelector('.b-ex'))return;
     var o=c.querySelector('.b-open');if(!o)return;
-    var ex=document.createElement('span');ex.className='b-ex';ex.textContent=EX[c.dataset.id]||'';
-    var m=document.createElement('span');m.className='b-meta';
-    while(o.firstChild)m.appendChild(o.firstChild);
-    o.appendChild(ex);o.appendChild(m);
+    if(!c.querySelector('.b-ex')){
+      var ex=document.createElement('span');ex.className='b-ex';ex.textContent=EX[c.dataset.id]||'';
+      var m=document.createElement('span');m.className='b-meta';
+      while(o.firstChild)m.appendChild(o.firstChild);
+      o.appendChild(m);o.appendChild(ex);
+    }
+    var st=c.querySelector('.b-state');
+    if(st&&!/جارٍ|تعذّر/.test(st.textContent)&&!/حديث$/.test(st.textContent)){var t=CNT[c.dataset.id].toLocaleString('ar-EG')+' حديث';if(st.textContent!==t)st.textContent=t;}
   });
   if(!$('#secBooks')){var h=document.createElement('div');h.className='sec-h';h.id='secBooks';h.style.order=11;h.innerHTML='<b>الكتب التسعة</b>';g.parentNode.insertBefore(h,g);}
   }
@@ -403,6 +423,15 @@ function dress(){
   document.querySelectorAll('.h-card').forEach(function(c){
     var main=c.querySelector('.h-actions-main'),fav=c.querySelector('[data-fav]');
     if(main&&fav&&fav.parentNode!==main){main.insertBefore(fav,main.lastElementChild);}
+  });
+  document.body.classList.toggle('has-h',!!document.querySelector('.h-card'));
+  document.querySelectorAll('#list>.h-card:only-child').forEach(function(c){
+    if(c.querySelector('.h-sub'))return;
+    var n=c.querySelector('.h-num'),bh=document.querySelector('.book-head h2');
+    if(!n||!bh)return;
+    var s=document.createElement('div');s.className='h-sub';
+    s.textContent=bh.textContent+' · '+n.textContent.replace('حديث ','حديث رقم ');
+    c.insertBefore(s,c.firstChild);
   });
   var bk=$('#backBtn');mark(bk&&!bk.classList.contains('hidden')?'books':'home');
 }
