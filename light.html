@@ -1460,7 +1460,7 @@ async function loadBookInner(book,force,quiet){
       }
     }
     if(!parsed&&(book.src==="embed-ahmad"||book.src==="embed-darimi")){
-      setOverlay("فك ضغط "+book.name+" (بيانات مدمجة)","قد يستغرق ثوانٍ لحجم المسند الكامل",-1);
+      setOverlay("فك ضغط "+book.name+" (من ملفات الموقع)","قد يستغرق ثوانٍ لحجم المسند الكامل",-1);
       await tick();
       const txt=await fetchGz(book.src==="embed-ahmad"?["d-ahmad1.gz","d-ahmad2.gz","d-ahmad3.gz"]:"d-darimi.gz");
       setOverlay("تجهيز "+book.name,"",-1);
@@ -1524,7 +1524,7 @@ function bookStateInfo(b){
   if(b.id in state.loading)return {cls:"loading",txt:"جارٍ التحميل… "+(state.loading[b.id]>0?arNum(state.loading[b.id])+"٪":""),pct:state.loading[b.id]};
   if(state.failedBooks[b.id])return {cls:"fail",txt:"تعذّر التحميل"};
   if(state.cached[b.id])return {cls:"",txt:"محفوظ على جهازك · لم يُفتح بعد"};
-  if(b.src.startsWith("embed"))return {cls:"",txt:"مدمج في الصفحة · لم يُحمَّل بعد"};
+  if(b.src.startsWith("embed"))return {cls:"",txt:"لم يُحمَّل بعد"};
   return {cls:"",txt:"لم يُحمَّل بعد"};
 }
 function updateCards(){
@@ -1570,7 +1570,7 @@ function renderHome(){
       <p>ابحث بالكلمة أو الجملة في الكتب التسعة كلها من مصادر موثقة معلنة، مع إفصاح واضح عن حدود تغطية كل مصدر، وبحث يتجاهل التشكيل وصور الحروف.</p>
     </section>
     ${searchBoxHTML("ابحث في كل الكتب… مثال: من كانت هجرته")}
-    <div class="search-hint">البحث يشمل الكتب التسعة. الكتب التي لم تُحمَّل بعد ستُجلب من الإنترنت عند أول بحث (مسند أحمد والدارمي مدمجان في الصفحة). الشرح متاح لعدد محدود من الأحاديث، والتفاصيل في «المصادر».</div>
+    <div class="search-hint">البحث يشمل الكتب التسعة. الكتب التي لم تُحمَّل بعد ستُجلب من الإنترنت عند أول بحث، ومنها مسند أحمد والدارمي (يُحمَّلان من ملفات الموقع). الشرح متاح لعدد محدود من الأحاديث، والتفاصيل في «المصادر».</div>
     <div id="statsCard"></div>
     <div id="favSec"></div>
     <div class="topics" id="topics"></div>
@@ -2241,7 +2241,7 @@ document.getElementById("srcBtn").onclick=()=>{
     <h4>النسخ</h4>
     <p>لم نعثر على مصدر آلي موثوق للنسخ ضمن المصادر التي تحققنا منها، لذلك لا تُعرض أحكام نسخ آليًا.</p>
     <h4>التخزين المؤقت والعمل دون إنترنت</h4>
-    <p>مسند أحمد وسنن الدارمي مدمجان داخل ملف الموسوعة نفسه فيعملان منه مباشرة. بقية الكتب و«الأربعون القدسية» تُجلب من مصادرها عبر الإنترنت عند أول فتح ثم تُخزَّن على جهازك (IndexedDB) للفتح الفوري لاحقًا؛ الشروح تُجلب من «موسوعة الحديث النبوية المترجمة» عند الطلب وتحتاج اتصالًا.</p>
+    <p>مسند أحمد وسنن الدارمي يُحمَّلان من ملفات الموقع نفسه عند أول فتح أو بحث. بقية الكتب و«الأربعون القدسية» تُجلب من مصادرها عبر الإنترنت عند أول فتح ثم تُخزَّن على جهازك (IndexedDB) للفتح الفوري لاحقًا؛ الشروح تُجلب من «موسوعة الحديث النبوية المترجمة» عند الطلب وتحتاج اتصالًا.</p>
     <h4>تخزين الجهاز</h4>
     <p>الكتب المحفوظة على جهازك تُفتح أسرع. يمكنك مسحها، وستُجلب من الإنترنت مرة أخرى عند الحاجة.</p>
     <div class="danger-box"><div id="clearAsk"><button type="button" class="danger-btn" id="clearCache">مسح الكتب المحفوظة على جهازي…</button></div></div>`;
