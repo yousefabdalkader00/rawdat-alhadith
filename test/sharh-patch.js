@@ -108,11 +108,11 @@
       if (typeof DecompressionStream === "undefined") throw new Error("nogzip");
       var stream = r.body.pipeThrough(new DecompressionStream("gzip"));
       var reader = stream.getReader(), dec = new TextDecoder("utf-8");
-      var needle = '"num":' + n + ',"sharh":"';
+      var re = new RegExp('"num"\\s*:\\s*' + n + '\\s*,\\s*"sharh"\\s*:\\s*"');
       var buf = "", seen = 0, hit = -1;
       function scan() {
-        if (hit < 0) { hit = buf.indexOf(needle); if (hit < 0) return undefined; }
-        var start = hit + needle.length, j = start, es = false;
+        if (hit < 0) { var mm = re.exec(buf); if (!mm) return undefined; hit = mm.index + mm[0].length; }
+        var start = hit, j = start, es = false;
         for (; j < buf.length; j++) {
           var ch = buf.charAt(j);
           if (es) { es = false; continue; }
